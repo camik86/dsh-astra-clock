@@ -1,0 +1,74 @@
+{
+  "name": "dsh-astra-clock",
+  "version": "0.2.0",
+  "description": "Shows configurable IANA world clocks above New Session in the DeepSeek Harness sidebar, with daylight saving and day-offset badges.",
+  "license": "MIT",
+  "author": "camik86",
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "clock",
+    "world-clock",
+    "timezone",
+    "sidebar"
+  ],
+  "homepage": "https://github.com/camik86/dsh-astra-clock#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/camik86/dsh-astra-clock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/camik86/dsh-astra-clock/issues"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "time.js",
+    "ui.js",
+    "build.js",
+    "clock.test.js",
+    "config.test.js",
+    "bundle.test.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test clock.test.js config.test.js bundle.test.js",
+    "prepack": "node build.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
