@@ -12,7 +12,7 @@ export const Config = Schema.object({
   timeZones: Schema.array(Schema.string())
     .default([...DEFAULT_TIME_ZONES])
     .volatile()
-    .description('IANA time zones shown above New Session, in order (1–4). Defaults to Asia/Shanghai and America/Los_Angeles; names the runtime does not know are skipped by the widget.'),
+    .description('IANA time zones shown above New Session, in order (1–4). Defaults to Beijing (Asia/Shanghai) and San José (America/Los_Angeles); names the runtime does not know are skipped by the widget.'),
 })
 
 /** No Host-side behaviour: the Client face owns all timers, styles and rendering. */

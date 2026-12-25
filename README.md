@@ -1,14 +1,14 @@
 # dsh-astra-clock
 
-A compact world-clock row above **New Session** in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) Web sidebar. It starts with two readable defaults — Shanghai (`Asia/Shanghai`) and Los Angeles (`America/Los_Angeles`) — and lets you point the row at any IANA time zones you care about.
+A compact world-clock row above **New Session** in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) Web sidebar. It starts with two familiar defaults — Beijing (`Asia/Shanghai`) and San José (`America/Los_Angeles`) — and lets you point the row at any IANA time zones you care about.
 
-一个显示在 DeepSeek Harness（DSH）侧栏「新会话」上方的轻量世界时钟挂件。默认显示上海（`Asia/Shanghai`）与洛杉矶（`America/Los_Angeles`），你也可以把它换成任意 IANA 时区。
+一个显示在 DeepSeek Harness（DSH）侧栏「新会话」上方的轻量世界时钟挂件。默认显示北京（`Asia/Shanghai`）与圣何塞（`America/Los_Angeles`），你也可以把它换成任意 IANA 时区。
 
 ## At a glance / 功能
 
 - **Configurable zones** — show 1–4 IANA zones in the order you list them; out of the box it keeps the original two-city pairing. 可配置 1–4 个 IANA 时区，按填写顺序显示；默认沿用原来的两市配对。
 - **Right local time** — 24-hour `HH:mm` from the browser's built-in `Intl` data, so daylight saving follows each zone's own rules. 24 小时制 `HH:mm`，由浏览器内置 `Intl` 数据计算，夏令时按各地规则自动切换。
-- **Readable labels** — the visible label is the last part of the IANA name, with underscores as spaces (`America/Argentina/Buenos_Aires` → `Buenos Aires`). Hover a clock for its label, zone ID, date and time. 标签取自 IANA 名称最后一段，下划线显示为空格；悬停可看到完整标签、时区 ID、日期与时间。
+- **Readable labels** — the default pair keeps its familiar 北京 / San José names; other visible labels are the last part of the IANA name, with underscores as spaces (`America/Argentina/Buenos_Aires` → `Buenos Aires`). Hover a clock for its label, zone ID, date and time. 默认时区沿用熟悉的北京 / San José 标签；其他标签取自 IANA 名称最后一段，下划线显示为空格；悬停可看到完整标签、时区 ID、日期与时间。
 - **Day context** — a sun/moon icon follows that zone's local hour (06:00–18:00 is day), and a badge marks a calendar day behind or ahead of the first clock (`−1d` / `昨日`, `+1d` / `明日`, or `±Nd`). 太阳/月亮图标按该地当地时间 06:00–18:00 为白天；相对第一个时钟晚或早一天会显示 `−1d` / `昨日`、`+1d` / `明日` 或 `±Nd`。
 - **Fits the sidebar** — inherits DSH light/dark theme tokens; narrows type, hides icons, then hides the row when the container is too narrow. A collapsed sidebar leaves the host slot untouched. 继承 DSH 明暗主题变量；变窄时依次缩小字号、隐藏图标、隐藏整排；侧栏折叠时原样渲染宿主内容。
 - **Local only** — no account, network request or telemetry. The only runtime peer is `@deepseek-ai/schemastery`, which DSH provides. 纯本地，无账号、无网络请求、无遥测；运行时只需 DSH 已提供的 `@deepseek-ai/schemastery` peer。
@@ -69,8 +69,8 @@ Invalid zone names never break the clocks that do work: the widget validates eac
 ## Notes and limits / 已知边界
 
 - Times are `HH:mm` (24-hour, minute precision). The widget recalculates at each minute boundary and on window focus or tab visibility changes; there are no seconds, alarms or date pickers. / 时间精度到分钟（24 小时制），在分钟边界、窗口聚焦或标签页可见性变化时重算；没有秒、闹钟或日期选择。
-- Defaults are Shanghai and Los Angeles, not the viewer's own zone; the plugin does not auto-detect the host time zone. The day-offset badge is relative to the first listed zone. / 默认是上海与洛杉矶，不会读取观看者本地时区；跨日标记相对第一个时区。
-- Labels are derived from the IANA name; custom display names are not configurable. Prefer canonical names such as `Asia/Kolkata` for the nicest label. / 标签由 IANA 名称推导，不支持自定义显示名；建议用 `Asia/Kolkata` 这类规范名称。
+- Defaults are Beijing and San José (Pacific time), not the viewer's own zone; the plugin does not auto-detect the host time zone. The day-offset badge is relative to the first listed zone. / 默认是北京与圣何塞（太平洋时间），不会读取观看者本地时区；跨日标记相对第一个时区。
+- Labels are derived from the IANA name, with friendly 北京 / San José names for the default pair; custom display names are not configurable. Prefer canonical names such as `Asia/Kolkata` for the nicest label. / 标签由 IANA 名称推导，默认时区使用北京 / San José 友好标签，不支持自定义显示名；建议用 `Asia/Kolkata` 这类规范名称。
 - Zone validity depends on the browser/runtime's ICU time-zone data. A name an old runtime does not know is skipped like any other invalid entry. / 时区是否有效取决于浏览器或运行时自带的 ICU 数据；旧运行时未知的名称会按非法项跳过。
 - The row lives in the expanded sidebar's `sidebar.session.action` slot and hides itself below a 180px container width; it adds no mobile, headless or terminal surface. / 挂件位于展开侧栏的 `sidebar.session.action` 槽位，容器宽度低于 180px 时隐藏；不提供移动端、无界面或终端界面。
 - The client face does not ship its own `Config`; the Host half owns the schema and the browser receives synced configuration refs. / 前端不导出自己的 `Config`：schema 只在 Host 半侧，浏览器半侧接收同步的配置引用。

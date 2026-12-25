@@ -39,7 +39,7 @@ test('align to minute, resume and clean up',()=>{
 test('defaults keep the original pair and read as city names',()=>{
   const pair=at('2026-12-24T12:31')
   assert.deepEqual(pair.map(c=>c.timeZone),['Asia/Shanghai','America/Los_Angeles'])
-  assert.deepEqual(pair.map(c=>c.label),['Shanghai','Los Angeles'])
+  assert.deepEqual(pair.map(c=>c.label),['北京','San José'])
   assert.ok(pair.every(c=>c.timeZone&&c.label&&c.date&&c.time&&c.icon))
   assert.deepEqual(DEFAULT_TIME_ZONES,['Asia/Shanghai','America/Los_Angeles'])
 })
@@ -61,7 +61,10 @@ test('custom IANA zones are used in order and follow their own DST',()=>{
 })
 
 test('labels stay readable for any IANA zone',()=>{
-  assert.equal(zoneLabel('America/Los_Angeles'),'Los Angeles')
+  assert.equal(zoneLabel('America/Los_Angeles'),'San José')
+  assert.equal(zoneLabel('Asia/Shanghai'),'北京')
+  assert.equal(zoneLabel('america/los_angeles'),'San José')
+  assert.equal(zoneLabel('US/Pacific'),'San José')
   assert.equal(zoneLabel('America/Argentina/Buenos_Aires'),'Buenos Aires')
   assert.equal(zoneLabel('Asia/Kolkata'),'Kolkata')
   assert.equal(zoneLabel('Asia/Ho_Chi_Minh'),'Ho Chi Minh')

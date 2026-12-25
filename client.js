@@ -2,8 +2,14 @@
 window.__ModuleLoader__.load({id:"dsh-astra-clock",factory(require){
 // Pure time-zone helpers shared by the browser widget and its tests.
 
-/** Zones shown before anything is configured: the original Shanghai / Los Angeles pair. */
+/** Zones shown before anything is configured: the original Beijing / San José pair. */
 const DEFAULT_TIME_ZONES = Object.freeze(['Asia/Shanghai', 'America/Los_Angeles'])
+
+/** Friendly names for the two original clocks, keyed by canonical IANA identifier. */
+const CUSTOM_ZONE_LABELS = Object.freeze({
+  'asia/shanghai': '北京',
+  'america/los_angeles': 'San José',
+})
 
 /** Upper bound that keeps the compact sidebar row readable. */
 const MAX_TIME_ZONES = 4
@@ -36,9 +42,14 @@ function normalizeTimeZone(value) {
   }
 }
 
-/** Visible city label: the last path segment, with underscores read as spaces. */
+/** Visible city label: a friendly name where one exists, otherwise the last path segment with underscores as spaces. */
 function zoneLabel(timeZone) {
   const name = typeof timeZone === 'string' ? timeZone.trim() : ''
+  if (!name) return 'UTC'
+  let canonical = name
+  try { canonical = formatter(name).resolvedOptions().timeZone || name } catch {}
+  const friendly = CUSTOM_ZONE_LABELS[canonical.toLowerCase()] || CUSTOM_ZONE_LABELS[name.toLowerCase()]
+  if (friendly) return friendly
   const city = (name.split('/').pop() || name).replaceAll('_', ' ')
   return city || 'UTC'
 }

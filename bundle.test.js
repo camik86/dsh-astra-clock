@@ -215,7 +215,7 @@ test('invalid and missing zone config gracefully falls back in the rendered widg
   const { layer, renderer } = mount({ timeZones: broken.ref })
   try {
     let html = renderer.render(layer, { wide: true, children: null })
-    assert.match(html, /title="Shanghai \(Asia\/Shanghai\) · 2026-12-24 20:31"/)
+    assert.match(html, /title="北京 \(Asia\/Shanghai\) · 2026-12-24 20:31"/)
     assert.deepEqual(hour(html), ['20:31', '04:31'])
   } finally {
     renderer.unmount()
@@ -224,7 +224,7 @@ test('invalid and missing zone config gracefully falls back in the rendered widg
   const missing = mount({ timeZones: createRef(undefined).ref })
   try {
     const html = missing.renderer.render(missing.layer, { wide: true, children: null })
-    assert.match(html, /Shanghai \(Asia\/Shanghai\)/)
+    assert.match(html, /北京 \(Asia\/Shanghai\)/)
     assert.equal(hour(html).length, 2)
   } finally {
     missing.renderer.unmount()
