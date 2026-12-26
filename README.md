@@ -4,6 +4,9 @@ A compact world-clock row above **New Session** in the [DeepSeek Harness](https:
 
 一个显示在 DeepSeek Harness（DSH）侧栏「新会话」上方的轻量世界时钟挂件。默认显示北京（`Asia/Shanghai`）与圣何塞（`America/Los_Angeles`），你也可以把它换成任意 IANA 时区。
 
+
+> Verified on DeepSeek Harness 0.3.0-rc.5. 已在 DSH 0.3.0-rc.5 上验证。
+
 ## At a glance / 功能
 
 - **Configurable zones** — show 1–4 IANA zones in the order you list them; out of the box it keeps the original two-city pairing. 可配置 1–4 个 IANA 时区，按填写顺序显示；默认沿用原来的两市配对。

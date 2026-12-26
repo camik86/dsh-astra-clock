@@ -1,6 +1,6 @@
 {
   "name": "dsh-astra-clock",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Shows configurable IANA world clocks above New Session in the DeepSeek Harness sidebar, with daylight saving and day-offset badges.",
   "license": "MIT",
   "author": "camik86",
