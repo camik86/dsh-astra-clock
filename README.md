@@ -5,7 +5,7 @@ A compact world-clock row above **New Session** in the [DeepSeek Harness](https:
 一个显示在 DeepSeek Harness（DSH）侧栏「新会话」上方的轻量世界时钟挂件。默认显示北京（`Asia/Shanghai`）与圣何塞（`America/Los_Angeles`），你也可以把它换成任意 IANA 时区。
 
 
-> Verified on DeepSeek Harness 0.3.0-rc.5. 已在 DSH 0.3.0-rc.5 上验证。
+> Verified on DeepSeek Harness 0.3.0-rc.5; loads on 0.4.0-rc.1 with the declared engine range. 已在 DSH 0.3.0-rc.5 上验证，并在声明的引擎范围内验证可在 0.4.0-rc.1 上加载。
 
 ## At a glance / 功能
 
@@ -18,7 +18,7 @@ A compact world-clock row above **New Session** in the [DeepSeek Harness](https:
 
 ## Install / 安装
 
-Requires DSH `^0.3.0-rc.5` (developed and verified against 0.3.0-rc.5). / 需要 DSH `^0.3.0-rc.5`（在 0.3.0-rc.5 上开发与验证）。
+Requires DSH `>=0.3.0-rc.1 <0.5.0-0` (developed and verified against 0.3.0-rc.5; loads on 0.4.0-rc.1). / 需要 DSH `>=0.3.0-rc.1 <0.5.0-0`（在 0.3.0-rc.5 上开发与验证，并在 0.4.0-rc.1 上验证可加载）。
 
 From npm, once released / 从 npm 安装（发布后）：
 
