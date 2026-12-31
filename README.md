@@ -1,4 +1,4 @@
-# dsh-astra-clock
+# Astra 世界时钟 · dsh-astra-clock
 
 A compact world-clock row above **New Session** in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) Web sidebar. It starts with two familiar defaults — Beijing (`Asia/Shanghai`) and San José (`America/Los_Angeles`) — and lets you point the row at any IANA time zones you care about.
 
